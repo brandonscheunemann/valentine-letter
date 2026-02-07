@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #7b3fe4 0%, #e9e3ff 100%);
+}
+
+/* INTRO CENTERED */
+#introText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 5;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 25px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background: #f5eeef;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  color: rgb(5, 2, 2);
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #b1acad;
+}
+
+/* FLOATING BACKGROUND */
+#floating-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating {
+  position: absolute;
+  bottom: -50px;
+  font-size: 2.5rem;
+  animation: floatUp linear forwards;
+}
+
+.floating-img {
+  position: absolute;
+  bottom: -80px;
+  width: 80px;
+  background: white;
+  border-radius: 14px;
+  padding: 6px;
+  animation: floatUp linear forwards;
+}
+
+/* FLOAT ANIMATION */
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* NOTEBOOK LETTER */
+#letterBox {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    #fdf6e3 0px,
+    #fdf6e3 27px,
+    #d2d2d2 28px
+  );
+  color: #333;
+  padding: 30px 30px 30px 70px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 520px;
+  height: 600px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+  font-family: "Courier New", monospace;
+}
+
+/* NOTEBOOK HOLES */
+#letterBox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 100%;
+  background-image: radial-gradient(circle, #1e1e2f 6px, transparent 7px);
+  background-size: 25px 40px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
